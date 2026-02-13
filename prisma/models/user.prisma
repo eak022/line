@@ -1,0 +1,26 @@
+model User {
+  id          Int       @id @default(autoincrement())
+  lineUserId  String    @unique
+  displayName String?
+  pictureUrl  String?
+  hasPackage  Boolean   @default(false)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+  session     Session?
+
+  @@map("user")
+}
+
+model Session {
+  id           String   @id @default(uuid())
+  userId       Int      @unique
+  refreshToken String   @unique
+  expiresAt    DateTime
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}

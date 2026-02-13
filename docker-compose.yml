@@ -1,0 +1,11 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        - DATABASE_URL=${DATABASE_URL}
+        - NODE_ENV=${NODE_ENV}
+    env_file:
+      - ${ENV_FILE}
+    ports:
+      - "${HOST_PORT}:3000"
