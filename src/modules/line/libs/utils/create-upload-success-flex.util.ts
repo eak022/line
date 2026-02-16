@@ -47,11 +47,14 @@ export function createUploadSuccessFlex (
           {
             type: 'box',
             layout: 'vertical',
-            margin: 'md',
+            margin: 'lg',
+            paddingAll: '12px',
+            backgroundColor: '#F5F5F5',
+            cornerRadius: '8px',
             contents: [{
               type: 'button',
-              style: 'link',
-              height: 'sm',
+              style: 'primary',
+              height: 'md',
               action: {
                 type: 'uri',
                 label: 'ดูไฟล์',
@@ -64,6 +67,7 @@ export function createUploadSuccessFlex (
       footer: {
         type: 'box',
         layout: 'vertical',
+        paddingAll: '12px',
         contents: [{
           type: 'text',
           text: `Path: ${path}`,
